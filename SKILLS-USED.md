@@ -16,9 +16,9 @@ spice: 4
 | fixing-metadata | yes | twitter:title and description; og:image:alt; apple-touch-icon; share image regenerated from the current title frame |
 | fixing-motion-performance | yes | reveal blur cut from 10 px to 6 px; .hands uses a display toggle plus opacity instead of a max-height animation; skip link moves by transform instead of top |
 | ten-checks:ten-checks | yes | all transform transitions moved to the easing token (9 places); spacing snapped to the 4-8-12-16-24-32-48 scale (17 values to under 16); words paint before the 3D is built; the room settles toward the desk on arrival; per-beat stills when there is no GPU (Lighthouse mobile 28 to 66 on that path). Check 10 (contact action on the last screen) still FAILS: see the report |
-| jury:jury | yes | PENDING: round 1 result goes here |
+| jury:jury | yes | not relevant: loaded, concept and swap test pass, three asset rounds and three benchmarks recorded; the blind round was stopped before scoring because master said to publish, so there is no score yet |
 | humanizer:humanizer | yes | "Roughly double" corrected to "More than double" (the figure is x2.3); "The book is ours. The words are ours. For now." merged to one sentence plus the turn; a restating closer cut from the beat 6 notes |
-| gamedev:threejs-materials-lighting | yes | PENDING |
+| gamedev:threejs-materials-lighting | yes | not relevant: loaded, nothing applied yet; its one finding is that the metal parts (lamp rods, pencil ferrule, phone) have no environment to reflect, which is written up as the next model fix |
 | @bold | - | spice 4; picked BOLD "The Exercise Book" over SAFE "glass cards over a glowing orb"; signature: the-ink-flood; swap test pass |
 | @structure | - | not relevant: one deck with one structure, covered by the shape-guard row; no app page patterns |
 | @build | - | not relevant: static HTML, CSS and one module with no framework, no forms, tables, empty states or icon-only buttons beyond the two labelled arrows; motion is CSS transitions and one rAF loop, so GSAP was not added |
