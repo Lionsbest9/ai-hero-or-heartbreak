@@ -22,6 +22,7 @@
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--text);overflow:hidden}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .fallback #gl{display:none}
+.bare main,.bare .hud,.bare .progress,.bare .navbtn,.bare .credit,.bare .notes{display:none!important}
 .fallback body,.fallback{background:radial-gradient(60% 60% at 70% 50%,rgba(65,226,255,.18),transparent 70%),radial-gradient(50% 50% at 30% 60%,rgba(255,77,46,.14),transparent 70%),var(--bg)}
 .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
 .scan{position:fixed;inset:0;pointer-events:none;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
@@ -331,6 +332,7 @@ body:hover .navbtn{opacity:.7}.navbtn:hover{opacity:1}.navbtn:active{transform:t
 <script>
 // slide controller (no dependency on WebGL)
 (function(){
+  if(/[?&]bare/.test(location.search))document.documentElement.classList.add('bare');
   const S=[...document.querySelectorAll('#deck section')], N=S.length;
   const cur=document.getElementById('cur'), tot=document.getElementById('tot'), prog=document.getElementById('prog'), chap=document.getElementById('chap');
   const notes=document.getElementById('notes'), notesText=document.getElementById('notesText');
@@ -427,7 +429,7 @@ const target={x:0,y:0,z:10,s:1,mood:0,split:0};
 const now={x:0,y:0,z:10,s:1,mood:0,split:0,shatter:0};
 let flash=0, first=true;
 function onChange(i,m){const L=LAYOUT[i]||LAYOUT[0]; Object.assign(target,{x:L[0],y:L[1],z:L[2],s:L[3],mood:m}); flash=1;
-  if(reduce||first){Object.assign(now,target);first=false;} }
+  if(reduce||first){Object.assign(now,target);now.shatter=Math.max(0,-target.mood);first=false;} }
 window.deck.onchange=onChange; onChange(window.deck.index,window.deck.mood);
 
 function resize(){const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.fov=w<820?60:42; cam.updateProjectionMatrix();
