@@ -1,0 +1,108 @@
+{
+  "trade": "school debate presentation on AI ethics",
+  "city": null,
+  "spice": 4,
+  "mood": "bold",
+  "at": "2026-12-02T14:37:39.236Z",
+  "directions": [
+    {
+      "palette": "midnight-prism",
+      "type": "bricolage-instrumentsans",
+      "hero": "pinned-chapters",
+      "storyline": "place-first",
+      "motion": "horizontal-spine",
+      "signature": [
+        "pinned-steps",
+        "pointer-glow"
+      ],
+      "kinds": [
+        "place",
+        "offer",
+        "proof",
+        "story",
+        "cta",
+        "footer"
+      ],
+      "why": "start where the visitor will stand; map, hours, route before anything else; differs from every recent build on ≥6 of 6 axes.",
+      "tokens": {
+        "base": "#070b14",
+        "ink": "#eef3f8",
+        "accent": "#4cf0ff",
+        "action": "#0f7a3c"
+      },
+      "fonts": {
+        "display": "Bricolage Grotesque",
+        "text": "Instrument Sans"
+      },
+      "heroNote": "the screen holds while 3-4 chapters change the headline; counter + progress",
+      "motionNote": "one pinned section scrolls sideways; everything else rises quietly"
+    },
+    {
+      "palette": "signal-white",
+      "type": "spacegrotesk-mono",
+      "hero": "full-bleed-photo",
+      "storyline": "proof-led",
+      "motion": "page-wipe",
+      "signature": [
+        "code-card",
+        "map-tilt"
+      ],
+      "kinds": [
+        "hero",
+        "proof",
+        "offer",
+        "people",
+        "faq",
+        "cta",
+        "footer"
+      ],
+      "why": "trust first: numbers, reviews, accreditations, then what is sold; differs from every recent build on ≥6 of 6 axes.",
+      "tokens": {
+        "base": "#ffffff",
+        "ink": "#111111",
+        "accent": "#111111",
+        "action": "#ff3b30"
+      },
+      "fonts": {
+        "display": "Space Grotesk",
+        "text": "Space Mono"
+      },
+      "heroNote": "one real photograph fills the screen; copy sits in a quiet corner",
+      "motionNote": "section changes wipe like slides; the hero exits with a wipe"
+    },
+    {
+      "palette": "cobalt-white-grid",
+      "type": "fraunces-manrope",
+      "hero": "type-statement",
+      "storyline": "faq-first",
+      "motion": "stagger-grid",
+      "signature": [
+        "before-after",
+        "room-switcher"
+      ],
+      "kinds": [
+        "hero",
+        "faq",
+        "offer",
+        "process",
+        "proof",
+        "cta",
+        "footer"
+      ],
+      "why": "answer the questions people actually ask before selling; differs from every recent build on ≥6 of 6 axes.",
+      "tokens": {
+        "base": "#ffffff",
+        "ink": "#0a1a3a",
+        "accent": "#1340c8",
+        "action": "#ff4d1f"
+      },
+      "fonts": {
+        "display": "Fraunces",
+        "text": "Manrope"
+      },
+      "heroNote": "no visual; one enormous line of type with a highlighted word and a ruled facts bar",
+      "motionNote": "grids stagger in cell by cell; cards lift on hover"
+    }
+  ],
+  "pick": null
+}

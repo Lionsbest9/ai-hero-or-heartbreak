@@ -1,0 +1,33 @@
+{
+  "subject": "AI: Hero or Heartbreak? (a school talk by a pupil group called Baraza 3)",
+  "spice": 4,
+  "rejected": "A dark sci-fi slide deck of glass cards over a glowing wireframe orb that turns from cyan to red.",
+  "specifics": [
+    "The talk is given by pupils to pupils and teachers, and its sharpest worry is homework: AI that writes the work so the pupil stops thinking",
+    "The group is called Baraza 3: a baraza is a council that sits in a circle to decide together, which is the talk's final question, who should decide how AI is used",
+    "Its real heartbreak case is an AI that rewrote true BBC headlines into a false one (Dec 2024), and its hero cases are AI that explains, diagnoses and spots crop disease"
+  ],
+  "idea": "One pupil's exercise book on a school desk, where an AI cursor helps the handwriting, then floods the pages red and retypes them, until the circle of desks decides.",
+  "visitor_does": "The presenter clicks through beats while pages turn and the camera moves around the desk; at two gates they hold: red AI ink floods the book and rewrites the handwriting, and at the end the camera lifts to a circle of desks, one marked YOU, and the book splits down the spine.",
+  "hero_asset": {
+    "kind": "3d-model",
+    "description": "An open lined exercise book on a lamp-lit wooden desk with a pencil and a phone; pages bend and turn, handwriting draws itself, a blinking cursor writes beside it; in the heartbreak state red ink spreads across the paper and the writing becomes typed mono text.",
+    "made_with": "shader code (three.js procedural desk, bending page meshes, canvas-drawn page content, ink-spread shader)",
+    "rounds_planned": 3
+  },
+  "memorable_moment": "The hold where red ink spreads out of the AI cursor across the exercise book and the pupil's handwriting is retyped as machine text.",
+  "references": [
+    {
+      "url": "https://why.zero.university/",
+      "borrowing": "A hold-gesture gate that flips a dream scene into a red heartbreak scene, a persistent progress ruler and a counter that reacts to the story, kinetic serif words blurring in from depth."
+    },
+    {
+      "url": "https://opportunity.waltonfamilyfoundation.org",
+      "borrowing": "Numbered chapters that each pair one object with one headline statistic."
+    }
+  ],
+  "not": [
+    "A slide template with a stock robot, a glowing brain or a neon cyberpunk grid",
+    "A long scrolling article: it is a live talk, one beat at a time"
+  ]
+}

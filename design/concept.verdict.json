@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "guessed_subject": "A live classroom presentation (likely a student's or class's talk) on whether AI is a hero or a heartbreak for schoolwork and handwriting, ending in a class vote",
+  "also_fits": [
+    "A handwriting-to-text note-taking app (weak fit: the circle-of-desks vote and the YOU desk would have to go)",
+    "A school or exam board's AI-use policy briefing (weak fit: it needs the same classroom frame and a decision at the end)",
+    "A stationery brand's campaign (weak fit: the red-ink takeover would work against the product)"
+  ],
+  "asset_reusable": false,
+  "timid": false,
+  "why": "The idea can only be this talk. It is built from a student's own exercise book, red AI ink that retypes the handwriting, and a circle of desks with one marked YOU, so the audience is the classroom jury. The three near-fits all break once the vote and the student's handwriting are removed, and the chosen idea is a different one from the rejected glowing-orb deck, not a re-skin of it.",
+  "sharpen": "Keep the spec tied to real material, and use the presenter's actual handwriting and the real class seating for the final circle of desks. Make the second hold different from the first. For example, let the red ink fail to retype one word the AI cannot read, so the audience sees what only the student could write."
+}
