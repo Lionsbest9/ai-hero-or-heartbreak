@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-type="presentation">
+<html lang="en" data-type="presentation" data-architecture="deck-stepper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,27 +43,27 @@
 <p class="sr" id="status" role="status"></p>
 <main id="beats" tabindex="-1">
 
-  <section class="beat gate" data-beat="0" data-act="Prologue" data-gate="open" data-hold="Hold to open the book">
+  <section class="beat gate" data-beat="0" data-view="open" data-act="Prologue" data-gate="open" data-hold="Hold to open the book">
     <p class="kick">Baraza 3 presents</p>
     <p class="gate-line"><span class="w serif">Every lesson starts</span> <span class="w serif">with an open book.</span></p>
     <aside class="note">Lights down. Wait for quiet. Then hold and open the book.</aside>
   </section>
 
-  <section class="beat" data-beat="1" data-act="Prologue">
+  <section class="beat" data-beat="1" data-view="title" data-act="Prologue">
     <p class="kick">A question in one exercise book</p>
     <h1 class="mega"><span class="w">AI:</span><br><span class="w hero">Hero</span> <span class="w serif or">or</span><br><span class="w heart">Heartbreak?</span></h1>
     <p class="sub">Presented by <b>Baraza 3</b></p>
     <aside class="note">Welcome. We are Baraza 3. AI is already in our phones, our homework and our hospitals. Today we ask one question: is it a hero or a heartbreak? By the end you will hear our verdict, and you will be part of it.</aside>
   </section>
 
-  <section class="beat" data-beat="2" data-act="Prologue">
+  <section class="beat" data-beat="2" data-view="hook" data-act="Prologue">
     <p class="kick">Before we start</p>
     <h2 class="big"><span class="w">Who</span> <span class="w">used</span> <span class="w">AI</span><br><span class="w serif">this week?</span></h2>
     <p class="sub">Hands up. <b>Now keep it up</b> if you checked what it told you.</p>
     <aside class="note">Ask for hands. Then ask people to keep their hand up only if they checked the answer. Most hands drop. That gap is our whole talk: AI is useful, but only if we stay in charge of it.</aside>
   </section>
 
-  <section class="beat" data-beat="3" data-act="Act I · The hero">
+  <section class="beat" data-beat="3" data-view="hero" data-act="Act I · The hero">
     <p class="kick">Act I · Where AI helps</p>
     <h2 class="big"><span class="w">The</span> <span class="w hero">hero</span> <span class="w serif">side</span></h2>
     <ol class="rows">
@@ -75,7 +75,7 @@
     <aside class="note">AI helps researchers find treatments for illnesses that have troubled people for years. It makes learning personal. It helps farmers find crop problems early. It also creates new kinds of jobs and powers new transport like self-driving technology. Most of all, it brings knowledge to communities with limited resources.</aside>
   </section>
 
-  <section class="beat" data-beat="4" data-act="Act I · The hero">
+  <section class="beat" data-beat="4" data-view="close-to-home" data-act="Act I · The hero">
     <p class="kick">Act I · Tested close to home</p>
     <h2 class="big"><span class="w">Spot</span> <span class="w">it</span> <span class="w serif hero">early</span></h2>
     <div class="cards">
@@ -85,14 +85,14 @@
     <aside class="note">Our hero close to home. AI and satellite images help find plant disease early, which protects harvests. In health, Rwanda is testing AI that supports community health workers. These are still being tested, so we say promising, not proven.</aside>
   </section>
 
-  <section class="beat gate" data-beat="5" data-act="Act I · The hero" data-gate="flip" data-hold="Hold to see the other side">
+  <section class="beat gate" data-beat="5" data-view="other-side" data-act="Act I · The hero" data-gate="flip" data-hold="Hold to see the other side">
     <p class="kick">Every hero has</p>
     <h2 class="big"><span class="w serif">another</span> <span class="w">side.</span></h2>
-    <p class="sub">The book is ours. The words are ours. For now.</p>
+    <p class="sub">Every word in this book is ours. For now.</p>
     <aside class="note">Pause here. Then hold, and let the ink take over the book.</aside>
   </section>
 
-  <section class="beat red" data-beat="6" data-act="Act II · The heartbreak" data-signature="the-ink-flood">
+  <section class="beat red" data-beat="6" data-view="ink-flood" data-act="Act II · The heartbreak" data-signature="the-ink-flood">
     <p class="kick">Act II · Where AI hurts</p>
     <h2 class="mega"><span class="w heart">But,</span></h2>
     <ol class="rows typed">
@@ -102,19 +102,19 @@
       <li><b>Privacy</b><span>Deepfakes and voice-clone scams get easy.</span></li>
       <li><b>Energy</b><span>Its data centres use huge amounts of power and water.</span></li>
     </ol>
-    <aside class="note">Look at the book: the AI retyped every word except one, think. That is the point. Students use AI to do homework for them and stop learning to think. Workers fear for jobs. AI learns from human data, so it copies old prejudice about who gets hired or gets a loan. It makes fake videos and voice clones easy for scammers. And the data centres behind it use huge amounts of electricity and water.</aside>
+    <aside class="note">Look at the book: the AI retyped every word except one, think. Students use AI to do homework for them and stop learning to think. Workers fear for jobs. AI learns from human data, so it copies old prejudice about who gets hired or gets a loan. It makes fake videos and voice clones easy for scammers. And the data centres behind it use huge amounts of electricity and water.</aside>
   </section>
 
-  <section class="beat red" data-beat="7" data-act="Act II · The heartbreak">
+  <section class="beat red" data-beat="7" data-view="power-bill" data-act="Act II · The heartbreak">
     <p class="kick">Act II · The power bill</p>
     <h2 class="mega num"><span class="w"><span class="count" data-to="415">415</span></span> <span class="w arrow">→</span> <span class="w heart"><span class="count" data-to="945">945</span></span> <span class="w unit">TWh</span></h2>
     <svg class="chart" viewBox="0 0 560 150" aria-hidden="true"><line class="grid" x1="6" y1="75" x2="554" y2="75"/><line class="grid" x1="6" y1="10" x2="554" y2="10"/><path class="area" d="M10 86 L550 17 L550 140 L10 140Z"/><line class="ax" x1="6" y1="140" x2="554" y2="140"/><path class="ln" pathLength="1" d="M10 86 L550 17"/><circle class="pt" cx="10" cy="86" r="5"/><circle class="pt p2" cx="550" cy="17" r="6.5"/></svg>
     <div class="chartx" aria-hidden="true"><span>2024</span><b>× 2.3</b><span>2030</span></div>
-    <p class="sub">Electricity used by the world's data centres, 2024 to 2030 (IEA base case). Roughly double, driven mainly by AI.</p>
+    <p class="sub">Electricity used by the world's data centres, 2024 to 2030 (IEA base case). More than double, driven mainly by AI.</p>
     <aside class="note">The International Energy Agency estimates data centres used about 415 terawatt hours in 2024, around 1.5 percent of the world's electricity. In its base case that reaches about 945 by 2030. AI is the main reason.</aside>
   </section>
 
-  <section class="beat red" data-beat="8" data-act="Act II · The heartbreak">
+  <section class="beat red" data-beat="8" data-view="false-headline" data-act="Act II · The heartbreak">
     <p class="kick">Act II · A real case</p>
     <h2 class="big"><span class="w">When</span> <span class="w">AI</span> <span class="w heart serif">made up</span><br><span class="w">the news</span></h2>
     <ul class="timeline">
@@ -125,7 +125,7 @@
     <aside class="note">A real example. In December 2024 Apple's AI turned BBC news alerts into a headline saying a murder suspect had shot himself. It was false. The BBC complained, and in January 2025 Apple paused the feature for news. AI can sound sure and still be wrong.</aside>
   </section>
 
-  <section class="beat" data-beat="9" data-act="The baraza">
+  <section class="beat" data-beat="9" data-view="baraza" data-act="The baraza">
     <p class="kick">The baraza · a council in a circle</p>
     <h2 class="big"><span class="w">So</span> <span class="w">who</span> <span class="w serif">decides?</span></h2>
     <p class="sub">UNESCO (2023): AI in education should be human-centred. It should support learning, never replace teachers or our own thinking.</p>
@@ -133,14 +133,14 @@
     <aside class="note">A baraza is a council that sits in a circle and decides together. Governments make laws that protect our data. Schools set clear rules. Teachers and parents show us how to use it well. But look at the empty desk. That one is yours.</aside>
   </section>
 
-  <section class="beat gate" data-beat="10" data-act="The baraza" data-gate="decide" data-hold="Hold to decide">
+  <section class="beat gate" data-beat="10" data-view="your-turn" data-act="The baraza" data-gate="decide" data-hold="Hold to decide">
     <p class="kick">The verdict</p>
     <h2 class="big"><span class="w serif">Your</span> <span class="w">turn.</span></h2>
     <p class="sub">Half the book is still ours.</p>
     <aside class="note">Hold, and let half the book heal.</aside>
   </section>
 
-  <section class="beat verdict" data-beat="11" data-act="The verdict">
+  <section class="beat verdict" data-beat="11" data-view="verdict" data-act="The verdict">
     <p class="kick">Hero or heartbreak?</p>
     <h2 class="mega"><span class="w split">Both.</span></h2>
     <p class="sub">The difference is how we use it. Our pledge:</p>
@@ -153,7 +153,7 @@
     <aside class="note">Hero or heartbreak? Both. The same tool that helps a farmer save a harvest can invent a fake headline. Left page: our handwriting. Right page: the machine's. The difference is us. Think first, check it, guard your data, be honest.</aside>
   </section>
 
-  <section class="beat end" data-beat="12" data-act="Questions">
+  <section class="beat end" data-beat="12" data-view="questions" data-act="Questions">
     <div class="endgrid">
       <div>
         <p class="kick">Sources</p>

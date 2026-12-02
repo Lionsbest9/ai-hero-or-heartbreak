@@ -91,7 +91,7 @@ function go(n, viaGate) {
   if (n === S.cur && S.navAt) return;
   const prev = S.cur;
   S.cur = n; S.navAt = performance.now();
-  S.holdP = 0; S.holding = false; S.auto = false;
+  S.holdP = 0; S.holding = false; S.auto = false; html.classList.remove('holding');
   S.fired = viaGate ? beats[prev].dataset.gate : null;
   const b = beats[n];
   S.gate = b.dataset.gate || null;
@@ -124,14 +124,14 @@ function go(n, viaGate) {
 const next = () => { if (S.gate) S.auto = true; else go(S.cur + 1); };
 const prev = () => go(S.cur - 1);
 
-function holdDown() { if (!S.gate) return; S.holding = true; S.holdAt = performance.now(); }
-function holdUp() { if (!S.holding) return; S.holding = false; if (performance.now() - S.holdAt < 260) S.auto = true; }
+function holdDown() { if (!S.gate) return; S.holding = true; S.holdAt = performance.now(); html.classList.add('holding'); }
+function holdUp() { html.classList.remove('holding'); if (!S.holding) return; S.holding = false; if (performance.now() - S.holdAt < 260) S.auto = true; }
 
 const uiTarget = e => e.target.closest?.('.dock,.notes,a,.skip');
 addEventListener('pointerdown', e => { if (S.gate && !uiTarget(e) && e.button === 0) { holdDown(); e.preventDefault(); } });
 addEventListener('pointerup', holdUp);
 addEventListener('pointercancel', holdUp);
-addEventListener('blur', () => { S.holding = false; });
+addEventListener('blur', () => { S.holding = false; html.classList.remove('holding'); });
 addEventListener('contextmenu', e => { if (S.gate) e.preventDefault(); });
 
 const FWD = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'], BACK = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
@@ -662,7 +662,7 @@ diffuseColor.rgb=col;`;
   let mobile = false, vw = 1, vh = 1;
 
   function resize() {
-    vw = innerWidth; vh = innerHeight; mobile = vw < 820;
+    vw = innerWidth; vh = innerHeight; mobile = vw < 820; labels.forEach(l => { l.w = 0; });
     renderer.setSize(vw, vh, false); cam.aspect = vw / vh; dustU.uPx.value = dprCap * scale * vh / 900;
   }
   addEventListener('resize', resize); resize();
@@ -827,7 +827,7 @@ diffuseColor.rgb=col;`;
     cam.updateProjectionMatrix();
 
     // desk labels
-    if (n === 9) for (const l of labels) { tmp.copy(l.p).project(cam); l.el.style.transform = `translate(${((tmp.x * .5 + .5) * vw).toFixed(1)}px,${((-tmp.y * .5 + .5) * vh).toFixed(1)}px) translate(-50%,-100%)`; }
+    if (n === 9) for (const l of labels) { tmp.copy(l.p).project(cam); const hw = (l.w || (l.w = l.el.offsetWidth)) / 2 + 8; l.el.style.transform = `translate(${clamp((tmp.x * .5 + .5) * vw, hw, vw - hw).toFixed(1)}px,${((-tmp.y * .5 + .5) * vh).toFixed(1)}px) translate(-50%,-100%)`; }
 
     if (skip) { shDirty = 4; return; }
     if (moving) shDirty = 3;
@@ -846,7 +846,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const raw = (now - lastT) / 1000 || .016, dt = Math.min(.1, raw); lastT = now;
   if (S.gate) {
-    if (S.holding || S.auto) S.holdP += dt / (S.auto ? 1.15 : 1.0); else S.holdP = Math.max(0, S.holdP - dt * 5);
+    if (S.holding || S.auto) S.holdP += dt / (S.auto ? 1.15 : 1.0); else S.holdP = S.holdP < .004 ? 0 : S.holdP * Math.exp(-dt * 8);
     holdFill.style.strokeDashoffset = (RING_LEN * (1 - clamp(S.holdP, 0, 1))).toFixed(1);
     if (S.holdP >= 1) go(S.cur + 1, true);
   }

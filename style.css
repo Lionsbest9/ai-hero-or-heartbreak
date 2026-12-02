@@ -188,7 +188,9 @@ html.desks .lab div{transform:none;transition:transform .7s var(--ease);transiti
 /* hold control */
 .hold{position:fixed;left:50%;bottom:112px;z-index:7;width:116px;height:116px;margin-left:-58px;opacity:0;visibility:hidden;display:grid;place-items:center;border-radius:50%;transform:scale(.9);transition:opacity .2s ease,transform .2s var(--ease),visibility 0s .2s;touch-action:none;-webkit-user-select:none;user-select:none}
 html.gate .hold{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .9s,transform .7s var(--ease) .9s}
-html.gate .hold:active{transform:scale(.97);transition:transform .16s var(--ease)}
+html.gate .hold:active,html.gate.holding .hold{transform:scale(.96);transition:transform .16s var(--ease)}
+html.holding .hold .core{animation:none;transform:scale(1.9);transition:transform .16s var(--ease)}
+html.holding .hold .track{stroke:rgba(238,243,248,.5)}
 .hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .hold .track{fill:rgba(11,13,18,.5);stroke:rgba(238,243,248,.22);stroke-width:1.5}
 .hold .fill{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}
@@ -241,6 +243,24 @@ html.notes-on .notes{opacity:1;visibility:visible;transform:translate(-50%,0);tr
   .credit{display:none}
   .hold,.burst{bottom:auto;top:26%}
   .lab span{display:none}
+}
+/* short screens (1280x720 and 1366x768 projectors): the same layout on a tighter line */
+@media (min-width:821px) and (max-height:800px){
+  .big{font-size:clamp(44px,5.5vw,88px)}
+  .kick{margin-bottom:var(--s4)}
+  .rows,.timeline{margin-top:var(--s5)}
+  .cards{gap:var(--s4);margin-top:var(--s5)}
+  .cards .card{padding:12px 18px 10px 46px;background-image:linear-gradient(90deg,transparent 33px,var(--margin) 33px,var(--margin) 34.5px,transparent 34.5px),repeating-linear-gradient(180deg,transparent 0 23px,rgba(157,184,216,.6) 23px 24px);background-position:0 0,0 10px}
+  .cards .card p{font-size:15px;line-height:24px}.cards .card small{font-size:15px;line-height:24px}
+  .timeline li{margin-bottom:var(--s3)}
+  .moral{margin-top:var(--s4);font-size:clamp(30px,3.5vw,50px)}
+}
+/* solid surfaces when the reader asks for less transparency or more contrast */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .trust,.dock,.notes,.lab div{background:var(--room);border-color:rgba(238,243,248,.55)}
+  .dock{opacity:1}
+  .kick,.hud,.chartx,.dock .count,.credit{color:var(--soft)}
+  .beat{text-shadow:0 0 2px #000,0 2px 24px #000}
 }
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
