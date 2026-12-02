@@ -39,7 +39,6 @@ beats.forEach(b => {
   $$('.w', b).forEach((w, i) => w.style.setProperty('--i', i));
   $$('.kick,.sub,.rows li,.timeline li,.moral,.sources li,.chart,.chartx', b).forEach((e, i) => { e.classList.add('rise'); e.style.setProperty('--d', i); });
   $$('.card', b).forEach((e, i) => e.style.setProperty('--d', i));
-  $$('.typed li', b).forEach(li => li.setAttribute('aria-label', li.textContent));
 });
 const ticks = $('#ticks');
 ticks.innerHTML = beats.map((_, i) => '<i class="maj"></i>' + (i < LAST ? '<i></i><i></i><i></i>' : '')).join('');
@@ -72,14 +71,14 @@ function countUp(b) {
 }
 function typeRows(b) {
   const rows = $$('.typed li span', b); if (!rows.length) return;
-  rows.forEach(r => { r.dataset.full ??= r.textContent; r.dataset.k = -1; r.innerHTML = '<span class="tw-on"></span><span class="tw-off"></span>'; r.lastChild.textContent = r.dataset.full; });
+  rows.forEach(r => { r.dataset.full ??= r.textContent; r.dataset.k = -1; r.innerHTML = '<span class="sr"></span><span aria-hidden="true"><span class="tw-on"></span><span class="tw-off"></span></span>'; r.firstChild.textContent = r.dataset.full; r.lastChild.lastChild.textContent = r.dataset.full; });
   const id = +b.dataset.beat, t0 = performance.now() + 1200;
   const step = now => {
     const off = S.cur !== id; let done = true;
     rows.forEach((r, i) => {
       const full = r.dataset.full, k = off || RM ? full.length : clamp(Math.floor((now - t0 - i * 560) / 18), 0, full.length);
       if (k < full.length) done = false;
-      if (+r.dataset.k !== k) { r.dataset.k = k; r.firstChild.textContent = full.slice(0, k); r.lastChild.textContent = full.slice(k); r.classList.toggle('typing', k > 0 && k < full.length); }
+      if (+r.dataset.k !== k) { r.dataset.k = k; r.lastChild.firstChild.textContent = full.slice(0, k); r.lastChild.lastChild.textContent = full.slice(k); r.classList.toggle('typing', k > 0 && k < full.length); }
     });
     if (!done) requestAnimationFrame(step);
   };
@@ -117,6 +116,7 @@ function go(n, viaGate) {
   holdBtn.setAttribute('aria-label', b.dataset.hold || 'Hold to continue');
   holdBtn.tabIndex = S.gate ? 0 : -1;
   $('#notesText').textContent = $('.note', b)?.textContent || '';
+  $('#status').textContent = 'Beat ' + n + ' of ' + LAST + '. ' + b.dataset.act + '. Trust in AI ' + TRUST[n] + ' percent.';
   $('#prev').disabled = n === 0; $('#next').disabled = n === LAST;
   countUp(b); typeRows(b);
   world?.onBeat(n, prev, S.fired);
@@ -169,7 +169,7 @@ $('#next').addEventListener('click', next);
 $('#prev').addEventListener('click', prev);
 function toggleNotes(v) {
   const on = html.classList.toggle('notes-on', v);
-  $('#notesBtn').setAttribute('aria-pressed', on);
+  $('#notesBtn').setAttribute('aria-pressed', on); $('#notesBtn').setAttribute('aria-expanded', on);
 }
 $('#notesBtn').addEventListener('click', () => toggleNotes());
 

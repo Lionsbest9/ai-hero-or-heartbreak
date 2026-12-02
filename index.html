@@ -15,9 +15,13 @@
 <meta property="og:image" content="https://lionsbest9.github.io/ai-hero-or-heartbreak/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open exercise book under a desk lamp with the handwritten title AI: Hero or Heartbreak?">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI: Hero or Heartbreak?">
+<meta name="twitter:description" content="One exercise book, one AI cursor, two sides. A live 3D talk by Baraza 3.">
 <meta name="twitter:image" content="https://lionsbest9.github.io/ai-hero-or-heartbreak/share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Kalam-normal-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BricolageGrotesque-normal-400-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -36,7 +40,8 @@
   <div class="trust" id="trust"><span class="lbl">Trust in AI</span><span class="val"><b id="trustNum">50</b>%</span><svg class="spark" viewBox="0 0 112 30" width="112" height="30"><line x1="0" y1="15" x2="112" y2="15"/><polyline id="sparkLine" pathLength="1" points=""/><circle id="sparkDot" r="3.2"/></svg><span class="grademark" id="grade">C</span><span class="hands" id="hands">in your hands</span></div>
 </header>
 
-<main id="beats" aria-live="polite">
+<p class="sr" id="status" role="status"></p>
+<main id="beats" tabindex="-1">
 
   <section class="beat gate" data-beat="0" data-act="Prologue" data-gate="open" data-hold="Hold to open the book">
     <p class="kick">Baraza 3 presents</p>
@@ -124,6 +129,7 @@
     <p class="kick">The baraza · a council in a circle</p>
     <h2 class="big"><span class="w">So</span> <span class="w">who</span> <span class="w serif">decides?</span></h2>
     <p class="sub">UNESCO (2023): AI in education should be human-centred. It should support learning, never replace teachers or our own thinking.</p>
+    <p class="sr">Five desks in a circle. Government: laws that protect our data. School: clear rules on help or cheating. Teachers: show us how to use it well. Parents: guide it at home. You: use it to learn, never to skip learning.</p>
     <aside class="note">A baraza is a council that sits in a circle and decides together. Governments make laws that protect our data. Schools set clear rules. Teachers and parents show us how to use it well. But look at the empty desk. That one is yours.</aside>
   </section>
 
@@ -188,7 +194,7 @@
   <button type="button" id="prev" aria-label="Previous beat">←</button>
   <span class="count"><b id="cur">00</b> / <span id="tot">12</span></span>
   <button type="button" id="next" aria-label="Next beat">→</button>
-  <button type="button" id="notesBtn" aria-pressed="false">Notes</button>
+  <button type="button" id="notesBtn" aria-pressed="false" aria-expanded="false" aria-controls="notes">Notes</button>
 </nav>
 
 <div class="notes" id="notes" role="region" aria-label="Speaker notes"><p class="kick">Speaker notes · N</p><p id="notesText"></p></div>
