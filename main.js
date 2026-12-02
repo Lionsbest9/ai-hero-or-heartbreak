@@ -120,6 +120,18 @@ function go(n, viaGate) {
   $('#prev').disabled = n === 0; $('#next').disabled = n === LAST;
   countUp(b); typeRows(b);
   world?.onBeat(n, prev, S.fired);
+  showStill(n);
+}
+const stillBox = $('#stills');
+let stillImgs = null, stillTop = 0;
+const stillSrc = n => 'stills/' + String(n).padStart(2, '0') + '.webp';
+function showStill(n) {
+  if (!html.classList.contains('nogl')) return;
+  if (!stillImgs) stillImgs = [0, 1].map(() => stillBox.appendChild(Object.assign(new Image(), { alt: '', decoding: 'async' })));
+  const img = stillImgs[stillTop ^= 1], old = stillImgs[stillTop ^ 1];
+  img.onload = () => { if (S.cur !== n) return; img.classList.add('on'); old.classList.remove('on'); };
+  img.src = stillSrc(n);
+  if (n < LAST) new Image().src = stillSrc(n + 1);
 }
 const next = () => { if (S.gate) S.auto = true; else go(S.cur + 1); };
 const prev = () => go(S.cur - 1);
@@ -191,13 +203,18 @@ async function initWorld() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); html.classList.add('nogl'); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); html.classList.add('nogl'); world = null; showStill(S.cur); });
+  let still = false, stillUntil = 0, stillDirty = true, lastDraw = 0, slow = 0, force = false;
+  try {
+    const g = renderer.getContext(), dbg = g.getExtension('WEBGL_debug_renderer_info');
+    if (dbg && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(dbg.UNMASKED_RENDERER_WEBGL))) still = true;
+  } catch (e) { /* keep the live loop */ }
 
   const fontJobs = ['400 32px Kalam', '700 32px Kalam', '600 22px "JetBrains Mono"', '800 32px "Bricolage Grotesque"', '600 25px "Instrument Sans"'].map(f => document.fonts.load(f));
   await Promise.race([Promise.all(fontJobs), new Promise(r => setTimeout(r, 3500))]);
 
   const dprCap = Math.min(devicePixelRatio || 1, 1.5);
-  let scale = (navigator.hardwareConcurrency || 8) <= 4 ? .8 : 1, ceil = 1;
+  let scale = still ? .55 : (navigator.hardwareConcurrency || 8) <= 4 ? .8 : 1, ceil = still ? .55 : 1;
   renderer.setPixelRatio(dprCap * scale);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -659,10 +676,10 @@ diffuseColor.rgb=col;`;
   const sway = { x: 0, y: 0, vx: 0, vy: 0 };
   const labels = $$('.lab').map(el => { const i = +el.dataset.desk, a = i * TAU / DESKS; return { el, p: i ? V3(Math.sin(a) * RING, .95, -RING + Math.cos(a) * RING) : V3(0, .6, 0) }; });
   const tmp = V3(0, 0, 0), tmp2 = V3(0, 0, 0);
-  let mobile = false, vw = 1, vh = 1;
+  let mobile = false, vw = 1, vh = 1, settle = RM || still ? 1 : 0;
 
   function resize() {
-    vw = innerWidth; vh = innerHeight; mobile = vw < 820; labels.forEach(l => { l.w = 0; });
+    vw = innerWidth; vh = innerHeight; mobile = vw < 820; labels.forEach(l => { l.w = 0; }); stillDirty = true;
     renderer.setSize(vw, vh, false); cam.aspect = vw / vh; dustU.uPx.value = dprCap * scale * vh / 900;
   }
   addEventListener('resize', resize); resize();
@@ -677,20 +694,23 @@ diffuseColor.rgb=col;`;
 
   function onBeat(n, prevN, fired) {
     camFrom = { p: camS.p.clone(), t: camS.t.clone(), f: camS.f, s: camS.s, o: camS.o };
-    camTo = CAM[n]; camT = 0;
+    camTo = CAM[n]; camT = n === prevN ? 1 : 0;
     const far = Math.abs(n - prevN) > 1 || n === 9 || prevN === 9;
     camDur = RM ? .5 : (far ? 2.8 : 2.2);
     if (fired === 'open') flick = .55;
     if (fired && !RM) { shockT = 0; kick = 1; shockMat.color.set(fired === 'flip' ? '#ff3b28' : fired === 'decide' ? '#ffd9a0' : '#2fd8ff'); }
     if (n === 8) { alertK = 0; alertDelay = RM ? 0 : 1.5; } else if (n > 8) alertK = 1;
     if (n >= 6) sides[8].reveal = sides[9].reveal = REV;
-    shDirty = 4;
+    shDirty = 4; stillUntil = n === prevN ? 0 : time + 9; stillDirty = true;
   }
 
   // resolution follows the frame time: soft 3D under crisp type beats a slow frame
   let gaps = [], calm = 0;
   function quality(raw) {
-    if (raw > .25 || time < 2 || document.hidden) return;
+    if (document.hidden) return;
+    // ten frames in a row slower than 7 fps: first the lowest resolution, then draw on change only
+    if (raw > .14 && time > 3) { if (++slow >= 10) { slow = 0; if (scale > .56) { scale = ceil = .55; renderer.setPixelRatio(dprCap * scale); resize(); } else still = true; } } else if (raw < .1) slow = 0;
+    if (still || raw > .25 || time < 2) return;
     gaps.push(raw); if (gaps.length < 45) return;
     gaps.sort((a, b) => a - b); const med = gaps[22]; gaps = [];
     let ns = scale;
@@ -815,12 +835,15 @@ diffuseColor.rgb=col;`;
       camS.f = lerp(camFrom.f, camTo.f, e); camS.s = lerp(camFrom.s, camTo.s, e); camS.o = lerp(camFrom.o, camTo.o, e);
     }
     const k = 40, c = 11;
-    sway.vx += ((RM ? 0 : ptr.x) - sway.x) * k * dt - sway.vx * c * dt; sway.x += sway.vx * dt;
-    sway.vy += ((RM ? 0 : ptr.y) - sway.y) * k * dt - sway.vy * c * dt; sway.y += sway.vy * dt;
+    sway.vx += ((RM || still ? 0 : ptr.x) - sway.x) * k * dt - sway.vx * c * dt; sway.x += sway.vx * dt;
+    sway.vy += ((RM || still ? 0 : ptr.y) - sway.y) * k * dt - sway.vy * c * dt; sway.y += sway.vy * dt;
+    // the room settles toward the desk once, on arrival
+    if (settle < 1) settle = Math.min(1, settle + dt / 9);
+    const arrive = 1 + Math.pow(1 - settle, 3) * .2;
     const far = mobile ? clamp(1.25 / cam.aspect, 1, 2.3) : Math.max(1, 1.55 / cam.aspect);
     const dist = camS.p.distanceTo(camS.t), push = gate ? 1 - hp * .1 : 1;
     const orbit = n === 12 && !RM ? Math.sin(time * .12) * .22 : 0;
-    tmp.copy(camS.p).sub(camS.t).multiplyScalar(far * push).applyAxisAngle(tmp2.set(0, 1, 0), orbit + sway.x * -.035).add(camS.t);
+    tmp.copy(camS.p).sub(camS.t).multiplyScalar(far * push * arrive).applyAxisAngle(tmp2.set(0, 1, 0), orbit + sway.x * -.035).add(camS.t);
     tmp.y += sway.y * -.05 * dist + Math.sin(time * .5) * .012;
     cam.position.copy(tmp); cam.lookAt(camS.t); cam.fov = camS.f - kick * 2.5;
     cam.setViewOffset(vw, vh, mobile ? 0 : -camS.s * vw, mobile ? vh * (n >= 11 ? .02 : .2) : camS.o * vh, vw, vh);
@@ -829,15 +852,36 @@ diffuseColor.rgb=col;`;
     // desk labels
     if (n === 9) for (const l of labels) { tmp.copy(l.p).project(cam); const hw = (l.w || (l.w = l.el.offsetWidth)) / 2 + 8; l.el.style.transform = `translate(${clamp((tmp.x * .5 + .5) * vw, hw, vw - hw).toFixed(1)}px,${((-tmp.y * .5 + .5) * vh).toFixed(1)}px) translate(-50%,-100%)`; }
 
-    if (skip) { shDirty = 4; return; }
+    if (skip) { shDirty = 4; stillDirty = true; return; }
     if (moving) shDirty = 3;
+    if (still && !force) {
+      const active = moving || camT < 1 || settle < 1 || S.holdP > 0 || time < stillUntil, now = performance.now();
+      if (!(active || stillDirty) || now - lastDraw < 200) return;
+      stillDirty = active; lastDraw = now;
+    }
     if (shDirty > 0) { spot.shadow.needsUpdate = true; shDirty--; }
     renderer.render(scene, cam);
     if (raw) quality(raw);
   }
-  const bench = (n = 40) => { const gl = renderer.getContext(), px = new Uint8Array(4); update(1 / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t0 = performance.now(); for (let i = 0; i < n; i++) update(1 / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - t0) / n; };
+  const bench = (n = 40) => { force = true; const gl = renderer.getContext(), px = new Uint8Array(4); update(1 / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t0 = performance.now(); for (let i = 0; i < n; i++) update(1 / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); force = false; return (performance.now() - t0) / n; };
   const setScale = v => { scale = ceil = v; renderer.setPixelRatio(dprCap * scale); resize(); };
-  return { update, onBeat, bench, setScale, info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, shown, scale }) };
+  return { update, onBeat, bench, setScale, info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, shown, scale, still }) };
+}
+
+// A software renderer cannot hold this scene: Chrome refuses the context below and the stills take over.
+// ?3d=force and ?3d=off override the test.
+function gpuOk() {
+  const q = new URLSearchParams(location.search).get('3d');
+  if (q === 'off') return false;
+  if (q === 'force') return true;
+  try {
+    const c = document.createElement('canvas'), o = { failIfMajorPerformanceCaveat: true };
+    const g = c.getContext('webgl2', o) || c.getContext('webgl', o);
+    if (!g) return false;
+    const d = g.getExtension('WEBGL_debug_renderer_info'), name = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '';
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch (e) { return false; }
 }
 
 /* ---------- loop ---------- */
@@ -858,9 +902,16 @@ function frame(now) {
 }
 
 (async () => {
-  try { world = await initWorld(); } catch (e) { console.error(e); world = null; }
-  if (!world) html.classList.add('nogl');
   go(0);
-  requestAnimationFrame(t => { lastT = t; frame(t); requestAnimationFrame(() => html.classList.add('ready')); });
+  requestAnimationFrame(t => { lastT = t; frame(t); });
+  const gpu = gpuOk();
+  if (gpu) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: './vendor/three.module.min.js' }));
+  // the first words land before the world is built
+  await new Promise(r => { const last = $$('.w', beats[0]).pop(); last?.addEventListener('transitionend', r, { once: true }); setTimeout(r, RM ? 60 : 1800); });
+  let w = null;
+  if (gpu) try { w = await initWorld(); } catch (e) { console.error(e); }
+  if (w) { w.onBeat(S.cur, S.cur, null); w.update(1 / 60); world = w; requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('lit'))); }
+  else { html.classList.add('nogl'); showStill(S.cur); }
+  html.classList.add('ready');
   window.__deck = { go, S, world: () => world, info: () => world?.info(), ff: sec => { for (let i = 0; i < sec * 60; i++) world?.update(1 / 60, true); } };
 })();
