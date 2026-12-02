@@ -1,0 +1,9 @@
+{
+  "chosen": "2026-12-02",
+  "category": "Storytelling / 3D presentation, Awwwards Site of the Day, last 60 days",
+  "benchmarks": [
+    { "url": "https://a24.raviklaassens.com/", "sotd": "2026-10-26", "why": "One real 3D object made for the subject carries the whole page, with editorial serif type: the same bet as the exercise book, and a strong winner on creativity." },
+    { "url": "https://opportunity.waltonfamilyfoundation.org/", "sotd": "2026-11-28", "why": "A numbered-chapter story where each chapter pairs a place with one headline statistic: the nearest winner to a talk built from sourced facts." },
+    { "url": "https://www.huxleysaga.com/", "sotd": "2026-11-26", "why": "A dark WebGL world you enter and move through; the dark-room bar this page has to stand beside." }
+  ]
+}
